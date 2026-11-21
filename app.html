@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA | Modern Everyday Essentials</title>
+  <style>
+    :root {
+      --bg-color: #f8f9fa;
+      --card-bg: #ffffff;
+      --text-main: #1a1a1a;
+      --text-muted: #6c757d;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      background-color: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .cart-btn {
+      background-color: var(--text-main);
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .cart-btn:hover {
+      opacity: 0.85;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 5rem 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #d1d5db;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.2s;
+    }
+
+    .hero-cta:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* Product Grid */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .product-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .product-visual {
+      width: 100%;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .product-visual svg {
+      width: 110px;
+      height: 110px;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-visual svg {
+      transform: scale(1.08);
+    }
+
+    .bg-audio { background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); }
+    .bg-watch { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); }
+    .bg-mouse { background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); }
+    .bg-bag   { background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); }
+
+    .product-info {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-category {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .product-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .product-price {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .add-btn {
+      background-color: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .add-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* Footer */
+    footer {
+      background-color: #fff;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: var(--text-main);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">AURA.</a>
+      <ul class="nav-links">
+        <li><a href="#products">Shop</a></li>
+        <li><a href="#featured">Featured</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+      <button class="cart-btn" id="cart-button">Cart (0)</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Designed for Everyday Focus</h1>
+    <p>Minimalist desk accessories, audio gear, and daily essentials crafted with clean aesthetics and lasting durability.</p>
+    <a href="#products" class="hero-cta">Explore Collection</a>
+  </section>
+
+  <main class="container" id="products">
+    <h2 class="section-title">Featured Products</h2>
+    
+    <div class="product-grid">
+      <!-- Product 1: Headphones -->
+      <article class="product-card">
+        <div class="product-visual bg-audio">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://w3.org">
+            <path d="M22 55V48C22 32.536 34.536 20 50 20C65.464 20 78 32.536 78 48V55" stroke="#1e1b4b" stroke-width="6" stroke-linecap="round"/>
+            <rect x="14" y="48" width="14" height="28" rx="7" fill="#312e81"/>
+            <rect x="72" y="48" width="14" height="28" rx="7" fill="#312e81"/>
+            <rect x="26" y="52" width="4" height="20" rx="2" fill="#818cf8"/>
+            <rect x="70" y="52" width="4" height="20" rx="2" fill="#818cf8"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <span class="product-category">Audio</span>
+          <h3 class="product-title">Studio ANC Headphones</h3>
+          <p class="product-desc">Active noise cancellation with 40-hour battery life and memory foam ear cushions.</p>
+          <div class="product-footer">
+            <span class="product-price">$199</span>
+            <button class="add-btn" onclick="addToCart('Studio ANC Headphones')">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 2: Watch -->
+      <article class="product-card">
+        <div class="product-visual bg-watch">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://w3.org">
+            <rect x="40" y="10" width="20" height="80" rx="4" fill="#92400e"/>
+            <circle cx="50" cy="50" r="24" fill="#ffffff" stroke="#78350f" stroke-width="5"/>
+            <line x1="50" y1="50" x2="50" y2="36" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+            <line x1="50" y1="50" x2="60" y2="50" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="50" cy="50" r="2.5" fill="#78350f"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <span class="product-category">Accessories</span>
+          <h3 class="product-title">Chrono Minimal Watch</h3>
+          <p class="product-desc">Sapphire crystal glass, brushed steel casing, and interchangeable Italian leather strap.</p>
+          <div class="product-footer">
+            <span class="product-price">$145</span>
+            <button class="add-btn" onclick="addToCart('Chrono Minimal Watch')">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 3: Wireless Mouse -->
+      <article class="product-card">
+        <div class="product-visual bg-mouse">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://w3.org">
+            <rect x="30" y="18" width="40" height="64" rx="20" fill="#065f46"/>
+            <line x1="50" y1="18" x2="50" y2="42" stroke="#a7f3d0" stroke-width="2"/>
+            <rect x="47" y="26" width="6" height="12" rx="3" fill="#34d399"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <span class="product-category">Workspace</span>
+          <h3 class="product-title">Precision Wireless Mouse</h3>
+          <p class="product-desc">Sculpted ergonomic profile with silent clicks and multi-device Bluetooth pairing.</p>
+          <div class="product-footer">
+            <span class="product-price">$79</span>
